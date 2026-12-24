@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08090b"><meta name="description" content="DARKMODE RACER — an original pixel-art arcade racing game.">
-  <title>DARKMODE RACER · Arcade</title><link rel="stylesheet" href="style.css?v=0.2.0">
+  <title>DARKMODE RACER · Arcade</title><link rel="stylesheet" href="style.css?v=0.3.0">
 </head>
 <body>
 <main id="cabinet" aria-label="DARKMODE RACER arcade game">
   <header class="marquee">
     <h1 class="wordmark marquee-wordmark" aria-label="DARKMODE RACER"><canvas class="marquee-art" id="marqueeArt" width="320" height="80" role="img" aria-label="Pixel-art DARKMODE RACER title with an off-road 4×4, dirt-track motorcycle, and street racing car">DARKMODE RACER</canvas></h1>
-    <div class="marquee-bottom"><span>OFF ROAD</span><span>SHORT TRACK</span><span>STREET</span></div>
+    <div class="marquee-bottom"><span>OFF ROAD</span><span>MOTORCYCLES</span><span>STREET RACING</span></div>
   </header>
   <section class="screen-bezel" aria-label="Race display">
     <div class="screen">
-      <div class="screen-top"><button id="trackButton" class="track-button" aria-label="Choose track"><span class="track-num" id="trackNum">01</span><span id="trackName">DUST DEVIL</span><span class="chev">▾</span></button><button id="menuButton" class="menu-button" aria-label="Open game settings">☰</button></div>
+      <div class="screen-top"><button id="trackButton" class="track-button" aria-label="Choose circuit and course"><span class="track-num" id="trackNum">01</span><span class="track-readout"><span id="circuitName">OFF ROAD · COURSE 1/3</span><span id="trackName">DUST DEVIL</span></span><span class="chev">▾</span></button><button id="menuButton" class="menu-button" aria-label="Open game settings">☰</button></div>
       <div class="hud">
         <div class="hud-cell"><span>POS</span><strong id="position">1<span class="ordinal">ST</span></strong></div>
         <div class="hud-cell"><span>LAP</span><strong id="laps">1<span class="muted">/3</span></strong></div>
@@ -40,11 +40,12 @@
       <div class="pause-area"><button id="pauseButton" class="pause-button" aria-label="Pause race"><span id="pauseIcon" class="transport-icon" data-state="pause" aria-hidden="true"></span></button><span class="control-label" id="pauseLabel">PAUSE</span></div>
     </div>
     <div class="deck-bottom"><span class="screw">⊕</span><span class="signature">DARKMODE<span>WORKS.COM</span></span><span class="screw">⊕</span></div>
-    <div class="version">V0.2.0</div>
+    <div class="version">V0.3.0</div>
   </section>
-  <div class="modal hidden" id="settings" role="dialog" aria-modal="true" aria-label="Race settings">
-    <div class="settings-panel"><div class="settings-top"><h2>RACE SELECT</h2><button id="closeSettings" aria-label="Close settings">×</button></div>
-      <div id="trackOptions" class="track-options"></div>
+  <div class="modal hidden" id="settings" role="dialog" aria-modal="true" aria-label="Circuit and race settings">
+    <div class="settings-panel"><div class="settings-top"><h2>CIRCUITS</h2><button id="closeSettings" aria-label="Close settings">×</button></div>
+      <div id="circuitOptions" class="circuit-options" aria-label="Racing circuits"></div>
+      <div id="trackOptions" class="track-options" aria-label="Courses in selected circuit"></div>
       <h3>DIFFICULTY</h3><div class="difficulty-options"><button data-level="0">ROOKIE</button><button data-level="1">AM</button><button data-level="2">PRO</button></div>
       <h3>PHYSICS LAB</h3><label class="slider-label" for="gravity">Gravity <output id="gravityOut">1.00 g</output></label><input type="range" id="gravity" min="0.5" max="2" step="0.05" value="1">
       <label class="slider-label" for="grip">Tire grip <output id="gripOut">100%</output></label><input type="range" id="grip" min="0.65" max="1.35" step="0.05" value="1">
@@ -52,8 +53,8 @@
       <p class="keyboard-guide">Keyboard: arrows/WASD to steer · Space to accelerate · Shift to boost · B to drift · P to pause.</p>
     </div>
   </div>
-  <div class="intro" id="intro"><canvas id="introCanvas" width="270" height="480"></canvas><div class="intro-scan"></div><div class="intro-content"><div class="wordmark intro-wordmark" aria-label="DARKMODE RACER"><canvas id="introArt" width="320" height="98" class="intro-art" role="img" aria-label="DARKMODE RACER pixel-art title and three vehicles">DARKMODE RACER</canvas></div><div class="intro-mode" id="introMode">OFF ROAD</div><div class="intro-progress"><span id="introProgress"></span></div><button id="skipIntro" class="skip-intro">SKIP INTRO</button></div><span class="intro-version">VERSION 0.2.0</span></div>
+  <div class="intro" id="intro"><canvas id="introCanvas" width="270" height="480"></canvas><div class="intro-scan"></div><div class="intro-content"><div class="wordmark intro-wordmark" aria-label="DARKMODE RACER"><canvas id="introArt" width="320" height="98" class="intro-art" role="img" aria-label="DARKMODE RACER pixel-art title and three vehicles">DARKMODE RACER</canvas></div><div class="intro-mode" id="introMode">OFF ROAD</div><div class="intro-progress"><span id="introProgress"></span></div><button id="skipIntro" class="skip-intro">SKIP INTRO</button></div><span class="intro-version">VERSION 0.3.0</span></div>
 </main>
-<script src="tracks.js?v=0.2.0"></script><script src="game.js?v=0.2.0"></script>
+<script src="tracks.js?v=0.3.0"></script><script src="game.js?v=0.3.0"></script>
 </body>
 </html>

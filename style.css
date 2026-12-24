@@ -113,3 +113,21 @@ button:active{filter:brightness(1.14)}
 #ballIndicator{background:#f1ffd4}
 .deck-bottom{border-top-color:#557075}
 .boost-meter{font-size:1.95cqw}
+
+/* 0.3 — circuit-first race selection, with three previews per circuit. */
+.track-readout{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:.45cqw}
+#circuitName{font:800 1.85cqw/1.05 monospace;letter-spacing:.1cqw;color:#8ea6a8;white-space:nowrap}
+#trackName{font:900 3.1cqw/1.12 monospace;letter-spacing:-.08cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track-button .chev{flex:none}
+.circuit-options{display:grid;grid-template-columns:1fr 1.24fr 1.17fr;gap:.85cqw;margin:0 0 2cqw}
+.circuit-option{border:1px solid #4a5961;background:#202831;color:#c8d4d9;padding:2cqw .3cqw;min-width:0;font:900 2.4cqw/1.12 monospace;text-align:center;letter-spacing:-.06cqw}
+.circuit-option.selected{border-color:var(--green);background:#25361e;color:var(--green);box-shadow:inset 0 -.6cqw var(--green)}
+.track-options{gap:1.5cqw}
+.track-option{grid-template-columns:21cqw 1fr;gap:2cqw;padding:1.25cqw;min-height:15cqw}
+.track-option canvas{aspect-ratio:1.12}
+.track-option strong{font:900 3.05cqw/1.12 monospace;overflow-wrap:anywhere}
+.track-option small{font:2.33cqw/1.24 monospace;margin-top:.6cqw}
+.track-option .discipline{font:800 2.0cqw monospace;color:#a1b0b4;letter-spacing:.12cqw}
+.track-option.selected .discipline{color:#9ac877}
+.settings-panel h3{margin:2.9cqw 0 1.2cqw}
+.settings-top{margin-bottom:2cqw}
