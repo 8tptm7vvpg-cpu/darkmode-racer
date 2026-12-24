@@ -1,14 +1,14 @@
-/* DARKMODE RACER — add circuits by appending a track definition.
-   Points are clockwise ordered in 336×300 game coordinates.
-   Mixed surface uses normalized progress ranges [start,end] for asphalt. */
+/* DARKMODE RACER — append an original circuit definition to add a track.
+   Points are ordered along the lap in 336×300 game coordinates.
+   Crossing indexes specify two distinct passes through the same intersection. */
 window.RACER_TRACKS = [
-  {id:'dust-devil',name:'DUST DEVIL',discipline:'OFF ROAD',vehicle:'70s trail 4×4',type:'jeep',width:43,base:'#a56537',terrain:'#753f24',edge:'#be7a42',road:'#b97b48',roadDark:'#9b5e35',accent:'#f5c474',seed:1977,
-    points:[[140,257],[79,256],[43,219],[45,157],[66,97],[106,55],[172,42],[232,48],[282,79],[293,132],[264,163],[211,163],[184,185],[207,218],[267,223],[279,254],[229,266]],
-    asphalt:[],bumps:[.15,.42,.63,.85],speed:77,accel:82,turn:3.5,grip:.69,coast:.82},
-  {id:'iron-mile',name:'IRON MILE',discipline:'SHORT TRACK',vehicle:'70s flat-track bike',type:'bike',width:40,base:'#60654a',terrain:'#414735',edge:'#a09e64',road:'#b89560',roadDark:'#8b704d',accent:'#f6e3a4',seed:1974,
-    points:[[148,251],[80,251],[48,222],[45,168],[51,99],[81,54],[149,42],[224,44],[279,65],[294,110],[280,151],[245,181],[277,216],[268,249],[213,258]],
-    asphalt:[[.22,.48],[.64,.86]],bumps:[.11,.55,.91],speed:87,accel:105,turn:4.0,grip:.63,coast:.68},
-  {id:'midnight-run',name:'MIDNIGHT RUN',discipline:'STREET DRIFT',vehicle:'90s tuner coupe',type:'street',width:43,base:'#293139',terrain:'#18252b',edge:'#65747a',road:'#555963',roadDark:'#424651',accent:'#83cfe1',seed:1998,
-    points:[[145,253],[68,253],[41,211],[43,135],[76,98],[133,99],[156,74],[187,44],[250,46],[291,91],[291,144],[242,144],[214,171],[238,199],[291,210],[286,256],[230,264]],
-    asphalt:[[0,1]],bumps:[],speed:98,accel:92,turn:3.2,grip:.94,coast:.56}
+  {id:'dust-devil',name:'DUST DEVIL',discipline:'OFF ROAD',vehicle:'70s open trail 4×4',type:'jeep',width:37,base:'#a56537',terrain:'#753f24',edge:'#be7a42',road:'#b97b48',roadDark:'#9b5e35',accent:'#f5c474',seed:1977,
+    points:[[98,244],[57,224],[36,178],[37,119],[58,77],[98,58],[127,81],[168,150],[211,222],[239,242],[279,223],[300,177],[299,119],[278,76],[238,58],[210,81],[168,150],[126,222]],
+    crossing:{overPoint:7,underPoint:16,span:41},asphalt:[],bumps:[.13,.36,.63,.86],speed:80,accel:88,turn:3.8,grip:.73,coast:.82},
+  {id:'iron-mile',name:'IRON MILE',discipline:'SHORT TRACK',vehicle:'70s dirt flat-track bike',type:'bike',width:43,base:'#72644b',terrain:'#414735',edge:'#a09e64',road:'#bd8b54',roadDark:'#8b6042',accent:'#f6e3a4',seed:1974,
+    points:[[168,246],[94,246],[50,214],[39,150],[50,86],[94,54],[168,54],[242,54],[286,86],[297,150],[286,214],[242,246]],
+    asphalt:[],bumps:[],speed:92,accel:105,turn:4.3,grip:.53,coast:.69},
+  {id:'midnight-run',name:'MIDNIGHT RUN',discipline:'STREET DRIFT',vehicle:'70s long-nose sports coupe',type:'street',width:43,base:'#293139',terrain:'#11192c',edge:'#65747a',road:'#555963',roadDark:'#424651',accent:'#83e8ff',seed:1978,
+    points:[[168,265],[106,252],[59,226],[38,180],[41,114],[71,68],[126,48],[210,48],[265,68],[295,114],[298,180],[277,226],[230,252]],
+    asphalt:[[0,1]],bumps:[],speed:104,accel:96,turn:3.4,grip:.92,coast:.57}
 ];
