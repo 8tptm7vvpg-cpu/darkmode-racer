@@ -6,13 +6,19 @@ button{font:inherit;cursor:pointer;user-select:none;color:inherit;touch-action:m
 button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 button:active{filter:brightness(1.14)}
 #cabinet{position:relative;width:min(100vw,56.25dvh);aspect-ratio:9/16;max-height:100dvh;container-type:inline-size;overflow:hidden;display:grid;grid-template-rows:15.2% 53.3% 31.5%;background:#111318;border:1px solid #42454f;border-radius:3.7cqw;box-shadow:0 0 0 1px #000,0 0 4cqw #000,0 2cqw 10cqw #0009}
-.marquee{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.2cqw 3cqw 1cqw;background:repeating-linear-gradient(115deg,#191c22 0 1px,#121419 1px 4px);border-inline:1.5cqw solid #202229;border-bottom:1px solid #6a707b;box-shadow:inset 0 0 4cqw #000;overflow:hidden}
-.marquee-top{width:100%;display:flex;gap:4cqw;align-items:center;justify-content:center}
-.brand,.intro-brand{font-weight:1000;letter-spacing:.38cqw;font-size:5.7cqw;line-height:.84;color:#fff;filter:drop-shadow(0 1px 0 #000)}
-.vents{width:16cqw;height:3.5cqw;background:repeating-linear-gradient(90deg,#08090c 0 1.1cqw,#4a4d55 1.1cqw 1.35cqw,#1b1d22 1.35cqw 2.5cqw);border-bottom:1px solid #4a4e55}
-.racer-logo{margin:0;font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:1000;font-style:italic;letter-spacing:-.6cqw;line-height:.88;font-size:14.6cqw;transform:skewX(-7deg) scaleX(1.12);background:repeating-linear-gradient(100deg,transparent 0 4%,#ffffff66 6%,transparent 10%,#10101055 11%,transparent 15%),linear-gradient(#faffff 0%,#a3bbcd 24%,#333844 40%,#eaf8ff 49%,#06080a 52%,#b4c4d0 64%,#faffff 77%,#565661 100%);background-size:220% 100%,100% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-stroke:.12cqw #dcebf4;filter:drop-shadow(.4cqw .6cqw 0 #030407) drop-shadow(0 0 1.1cqw #e2f2ff22);animation:chrome .9s linear infinite}
-@keyframes chrome{from{background-position:100% 0,0 0}to{background-position:0% 0,0 0}}
-.marquee-bottom{display:flex;width:100%;align-items:center;gap:2cqw;margin-top:1.8cqw;color:#a6abb3;font:700 2.05cqw monospace;letter-spacing:.1cqw;white-space:nowrap}
+/* The two title lines share a face and are independently fitted to one ink width. */
+.marquee{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.15cqw 2.8cqw .9cqw;background:repeating-linear-gradient(115deg,#191c22 0 1px,#121419 1px 4px);border-inline:1.5cqw solid #202229;border-bottom:1px solid #6a707b;box-shadow:inset 0 0 4cqw #000;overflow:hidden}
+.wordmark{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.35cqw;margin:0}
+.wordmark-line{display:flex;justify-content:center;align-items:center;width:100%;min-width:0;overflow:visible}
+.wordmark-text{display:block;flex:none;width:max-content;white-space:nowrap;box-sizing:content-box;padding:.045em .24em .08em;line-height:.87;font-family:Impact,Haettenschweiler,"Arial Black",Arial,sans-serif;font-size:inherit;font-weight:1000;font-style:italic;letter-spacing:0;transform:translateX(var(--wordmark-shift,0px)) scaleX(var(--wordmark-scale,1));transform-origin:center center}
+.marquee-wordmark .wordmark-line:first-child{font-size:9cqw}
+.marquee-wordmark .wordmark-line:last-child{font-size:14.4cqw}
+.brand{color:#fff;text-shadow:0 .32cqw 0 #06070a;filter:drop-shadow(0 .25cqw .25cqw #0007)}
+/* Keep a fully opaque chrome base under a separate right-to-left highlight.
+   Generous inline padding covers italic glyph overhang in WebKit. */
+.racer-logo{background-color:#b9c4ce;background-image:linear-gradient(108deg,transparent 0%,transparent 37%,#ffffff8c 46%,#ffffff28 51%,transparent 61%,transparent 100%),linear-gradient(180deg,#f6fbff 0%,#9eb1c0 23%,#333b47 39%,#e8f2fc 48%,#11171e 53%,#82909d 64%,#f5faff 79%,#677480 100%);background-size:300% 100%,100% 100%;background-repeat:no-repeat;background-position:-25% 0,50% 0;-webkit-background-clip:text;background-clip:text;color:#c8d1d9;-webkit-text-fill-color:transparent;-webkit-text-stroke:.07cqw #d5e1e9;filter:drop-shadow(.12cqw .48cqw 0 #030407);animation:chrome-sweep 2.4s linear infinite}
+@keyframes chrome-sweep{from{background-position:-25% 0,50% 0}to{background-position:125% 0,50% 0}}
+.marquee-bottom{display:flex;width:100%;align-items:center;gap:2cqw;margin-top:.85cqw;color:#a6abb3;font:700 2.05cqw monospace;letter-spacing:.1cqw;white-space:nowrap}
 .marquee-bottom span{height:.7cqw;flex:1;background:linear-gradient(90deg,#e92f36,#70141b)}
 .screen-bezel{background:linear-gradient(120deg,#14171d,#08090c 35%,#24272e);padding:2.3cqw 3.1cqw 2.1cqw;border-inline:1cqw solid #361216;box-shadow:inset 0 0 0 .3cqw #6b2728,inset 0 0 2cqw #000;min-height:0}
 .screen{height:100%;display:grid;grid-template-rows:10% 11% 1fr 8.5%;overflow:hidden;border-radius:1.6cqw;border:1px solid #62646b;box-shadow:0 0 0 .8cqw #030406,0 0 0 1.05cqw #2f3239;min-height:0;background:#0a0e11}
@@ -36,10 +42,11 @@ button:active{filter:brightness(1.14)}
 .deck-top{display:flex;align-items:center;justify-content:center;gap:2.2cqw;color:var(--green);font:700 2.8cqw monospace;letter-spacing:.35cqw;line-height:1.2}.deck-line{height:1px;background:linear-gradient(90deg,transparent,#525960);width:29cqw}.deck-line:last-child{transform:rotate(180deg)}
 .tutorial{position:absolute;z-index:3;top:6.7cqw;left:0;right:0;text-align:center;display:flex;flex-direction:column;align-items:center;pointer-events:none;font:900 3.1cqw monospace;color:#ffe478;line-height:1.1;letter-spacing:-.07cqw;text-shadow:0 2px #000;animation:flash 1.2s steps(2,end) infinite}
 @keyframes flash{0%,100%{opacity:1}50%{opacity:.26}}.point{color:#fff;font-size:3.2cqw}
-.control-row{flex:1;display:grid;grid-template-columns:1fr 1.38fr .67fr;align-items:center;justify-items:center;gap:2.2cqw;padding-top:5cqw;min-height:0}
+.control-row{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 36.5cqw minmax(0,1fr);align-items:center;justify-items:center;gap:1.6cqw;padding-top:3.2cqw;min-height:0}
 .dpad-area,.ball-area,.pause-area{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;gap:1.8cqw}
-.dpad{width:23.3cqw;height:23.3cqw;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);filter:drop-shadow(0 1.2cqw 0 #06070a) drop-shadow(0 0 .6cqw #000);touch-action:none}
+.dpad{width:21cqw;height:21cqw;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);filter:drop-shadow(0 1.2cqw 0 #06070a) drop-shadow(0 0 .6cqw #000);touch-action:none}
 .dpad button,.dpad-center{background:linear-gradient(145deg,#3b3f49,#20242c 55%,#13161c);border:1px solid #444852;box-shadow:inset 0 0 .6cqw #111;color:#bfc5cc;font-size:3.8cqw;line-height:1;padding:0;touch-action:none}
+.dpad button{display:grid;place-items:center}.direction-icon{display:block;width:3.05cqw;height:3.05cqw;background:currentColor;clip-path:polygon(50% 9%,100% 89%,0% 89%);pointer-events:none}.left .direction-icon{transform:rotate(-90deg)}.right .direction-icon{transform:rotate(90deg)}.down .direction-icon{transform:rotate(180deg)}
 .dpad button.pressed{background:#11151b;box-shadow:inset 0 0 2cqw #000;color:var(--green)}
 .up{grid-area:1/2;border-radius:.9cqw .9cqw 0 0}.left{grid-area:2/1;border-radius:.9cqw 0 0 .9cqw}.dpad-center{grid-area:2/2;position:relative;border:0!important}.dpad-center:after{content:"";position:absolute;inset:23%;border-radius:50%;background:#17191f;border:1px solid #333741;box-shadow:inset 0 .3cqw .4cqw #000}.right{grid-area:2/3;border-radius:0 .9cqw .9cqw 0}.down{grid-area:3/2;border-radius:0 0 .9cqw .9cqw}
 .ball-area{isolation:isolate}.trackball{position:relative;width:35cqw;height:35cqw;border-radius:50%;border:.8cqw solid #3c1015;background:radial-gradient(circle at 32% 23%,#ff7880 0%,#ff3c49 17%,#e91726 42%,#a90818 69%,#52050e 90%,#340308 100%);box-shadow:0 1.5cqw 0 #10070b,0 1.6cqw 0 1.8cqw #07080a,0 .9cqw 0 2.3cqw #41444d,0 0 0 3cqw #16181d,inset 0 0 1.3cqw #fff5,inset 0 -1.8cqw 1.7cqw #390208;touch-action:none;transition:transform .09s,filter .1s;overflow:hidden}
@@ -52,6 +59,12 @@ button:active{filter:brightness(1.14)}
 #ballIndicator{position:absolute;top:17.5cqw;left:50%;width:2.4cqw;height:2.4cqw;margin:-1.2cqw;pointer-events:none;border-radius:50%;background:#ffe4b4;box-shadow:0 0 1.4cqw #fff;display:none}.ball-area.active #ballIndicator{display:block}
 .control-label{font:900 2.5cqw monospace;letter-spacing:.27cqw;color:#a4a8b2;white-space:nowrap;text-shadow:0 1px #000}
 .pause-button{width:12.5cqw;height:12.5cqw;border:1px solid #8b929d;border-radius:50%;background:radial-gradient(circle at 35% 23%,#d3d7db,#737c87 47%,#2c3239 85%);box-shadow:0 1.2cqw 0 .6cqw #06080c,0 0 0 1.05cqw #41454e;color:#11161a;font:bold 6.2cqw Arial;display:grid;place-items:center;text-shadow:0 1px #bcc4cc;line-height:1;padding:0}
+/* No unicode play/pause glyph: iOS must never substitute an emoji. */
+.transport-icon{width:4.45cqw;height:4.8cqw;display:block;position:relative;pointer-events:none;color:#11161a}
+.transport-icon[data-state="pause"]::before,.transport-icon[data-state="pause"]::after{content:"";position:absolute;top:0;bottom:0;width:1.4cqw;background:currentColor;border-radius:.12cqw}
+.transport-icon[data-state="pause"]::before{left:.35cqw}
+.transport-icon[data-state="pause"]::after{right:.35cqw}
+.transport-icon[data-state="play"]::before{content:"";position:absolute;inset:0 .05cqw 0 .65cqw;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .deck-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #4c4f55;padding-top:1.1cqw;margin:0 .2cqw}.screw{font:2.6cqw monospace;color:#777c84;text-shadow:0 1px #000}
 .signature{font:900 2.9cqw Arial;letter-spacing:-.1cqw;color:#f8f9fa}.signature span{color:transparent;background:linear-gradient(90deg,#8dfc26,#fff064,#8dfc26);background-size:200%;background-clip:text;-webkit-background-clip:text;animation:brandflow 3s linear infinite}
 @keyframes brandflow{to{background-position:200%}}
@@ -69,10 +82,9 @@ button:active{filter:brightness(1.14)}
 .slider-label{display:flex;justify-content:space-between;font:3.2cqw monospace;margin:1.8cqw 0 .8cqw;color:#e9eff0}.slider-label output{color:var(--green);font-weight:700}input[type=range]{width:100%;accent-color:var(--green);height:4.5cqw;margin:0}.settings-actions{display:grid;grid-template-columns:1fr 1.1fr;gap:2cqw;margin-top:3cqw}.settings-actions .secondary{margin:0}.keyboard-guide{font:2.5cqw/1.4 monospace;color:#849196;text-align:center;margin:3cqw 0 0}
 .intro{position:absolute;inset:0;z-index:10;background:#0a0c11;overflow:hidden;display:grid;place-items:center;transition:opacity .3s}
 .intro canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 30%,#0003 62%,#0009);pointer-events:none}
-.intro-content{position:relative;z-index:3;text-align:center;transform:translateY(-10cqw);width:94%;filter:drop-shadow(0 1cqw 1cqw #000)}.intro-brand{font-size:9cqw;letter-spacing:.7cqw;text-shadow:0 .7cqw #05060a}.intro-logo{font-size:24cqw;letter-spacing:-1.4cqw;line-height:1;transform:skewX(-7deg) scaleX(1.04);margin:2cqw 0}.intro-mode{font:900 4.2cqw monospace;letter-spacing:.7cqw;color:#fff3c6;text-shadow:0 2px #000;margin-top:4cqw}.intro-progress{height:.9cqw;width:58%;background:#ffffff33;margin:3cqw auto;overflow:hidden}.intro-progress span{display:block;background:#a9ff35;width:0;height:100%;box-shadow:0 0 1cqw #a9ff35}.skip-intro{background:#090d12ab;border:1px solid #f4f6f779;padding:2cqw 4cqw;font:700 2.8cqw monospace;color:white}.intro-version{position:absolute;bottom:4cqw;z-index:3;font:2.5cqw monospace;color:#c2c5ce;letter-spacing:.3cqw}
+.intro-content{position:relative;z-index:3;text-align:center;transform:translateY(-10cqw);width:90%;filter:drop-shadow(0 1cqw 1cqw #000)}.intro-wordmark{gap:1cqw}.intro-wordmark .wordmark-line:first-child{font-size:13.2cqw}.intro-wordmark .wordmark-line:last-child{font-size:23cqw}.intro-mode{font:900 4.2cqw monospace;letter-spacing:.7cqw;color:#fff3c6;text-shadow:0 2px #000;margin-top:4cqw}.intro-progress{height:.9cqw;width:58%;background:#ffffff33;margin:3cqw auto;overflow:hidden}.intro-progress span{display:block;background:#a9ff35;width:0;height:100%;box-shadow:0 0 1cqw #a9ff35}.skip-intro{background:#090d12ab;border:1px solid #f4f6f779;padding:2cqw 4cqw;font:700 2.8cqw monospace;color:white}.intro-version{position:absolute;bottom:4cqw;z-index:3;font:2.5cqw monospace;color:#c2c5ce;letter-spacing:.3cqw}
 @media(prefers-reduced-motion:reduce){.racer-logo,.signature span,.tutorial{animation:none}.ball-ripple{animation-duration:2s!important}}
 /* Keep the drive label and footer separate at every 9:16 size. */
-.control-row{padding-top:3.2cqw;align-items:center;gap:1.6cqw}
 .trackball,.ball-ripple{width:30.5cqw;height:30.5cqw}
 #ballIndicator{top:15.25cqw}
 .ball-area{gap:3.6cqw}

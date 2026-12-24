@@ -1,6 +1,10 @@
-# DARKMODE RACER · 0.1.0
+# DARKMODE RACER · 0.1.1
 
 An original HTML5 pixel-art arcade racing prototype by DARKMODE. No frameworks, dependencies, external art, or API keys.
+
+## 0.1.1 update
+- Full-width aligned italic wordmarks, smoother chrome reflection and CSS-drawn directional/play controls.
+- Perfectly centered trackball. Gameplay and track data are unchanged.
 
 ## Play
 Open `index.html` in the extracted GitHub Pages ZIP, or `dist/index.html` in the hosted-source repository, in a modern browser. The 9:16 cabinet stays in portrait on every display. The three-scene intro ends automatically or can be skipped.

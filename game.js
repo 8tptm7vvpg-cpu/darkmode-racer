@@ -72,7 +72,7 @@ function start(){if(raceState==='ready'&&!modalOpen&&!introActive){raceState='ru
 function spawnBoost(s){let q=pointAt(track,s??Math.random()*track.length),off=(Math.random()-.5)*(track.width*.45);boosts.push({x:q.x-Math.sin(q.angle)*off,y:q.y+Math.cos(q.angle)*off,life:18+Math.random()*12,phase:Math.random()*TAU})}
 function showStatus(msg,time=1.1){$('status').textContent=msg;$('status').classList.remove('hidden');statusTime=time}
 function control(){let x=0,y=0;const ds=[...dirPointers.values()];if(ds.includes('left')||keys.has('ArrowLeft')||keys.has('a'))x--;if(ds.includes('right')||keys.has('ArrowRight')||keys.has('d'))x++;if(ds.includes('up')||keys.has('ArrowUp')||keys.has('w'))y--;if(ds.includes('down')||keys.has('ArrowDown')||keys.has('s'))y++;let angle=x||y?Math.atan2(y,x):ballId!==null?ballAngle:null;if(angle!==null)lastAim=angle;return {go:ballId!==null||!!ds.length||!!(x||y)||keys.has(' '),angle}}
-function setPauseIcon(paused){$('pauseIcon').textContent=paused?'▶':'Ⅱ';$('pauseButton').setAttribute('aria-label',paused?'Resume race':'Pause race');$('pauseLabel').textContent=paused?'PLAY':'PAUSE'}
+function setPauseIcon(paused){$('pauseIcon').setAttribute('data-state',paused?'play':'pause');$('pauseButton').setAttribute('aria-label',paused?'Resume race':'Pause race');$('pauseLabel').textContent=paused?'PLAY':'PAUSE'}
 function pause(){if(introActive||modalOpen||raceState==='finished')return;if(raceState==='paused'){raceState=previousState==='ready'?'ready':'running';$('pausePanel').classList.add('hidden');setPauseIcon(false);return}previousState=raceState;raceState='paused';clearControls();$('pauseTitle').textContent='PAUSED';$('pauseMessage').textContent='Take a pit stop.';$('resumeButton').textContent='RESUME';$('pausePanel').classList.remove('hidden');setPauseIcon(true)}
 function finish(){raceState='finished';clearControls();const rank=rankOf(cars[0]);let recordKey='dm-racer-best-'+track.id+'-'+level,best=null;try{best=Number(localStorage.getItem(recordKey))||null;if(!best||timer<best){localStorage.setItem(recordKey,String(timer));best=timer}}catch{}$('pauseTitle').textContent=rank===1?'YOU WIN!':'RACE COMPLETE';$('pauseMessage').textContent=ordinal(rank)+' PLACE · '+formatTime(timer)+(best?' · BEST '+formatTime(best):'');$('resumeButton').textContent='RACE AGAIN';$('pausePanel').classList.remove('hidden');setPauseIcon(true)}
 function rankOf(car){return [...cars].sort((a,b)=>a.finish!==null&&b.finish!==null?a.finish-b.finish:a.finish!==null?-1:b.finish!==null?1:b.progress-a.progress||a.id-b.id).indexOf(car)+1}
@@ -161,6 +161,33 @@ function refreshSettings(){$('gravityOut').textContent=Number($('gravity').value
 $('gravity').addEventListener('input',refreshSettings);$('grip').addEventListener('input',refreshSettings);$('resetPhysics').addEventListener('click',()=>{$('gravity').value=1;$('grip').value=1;refreshSettings()});
 $('menuButton').addEventListener('click',openSettings);$('trackButton').addEventListener('click',openSettings);$('closeSettings').addEventListener('click',closeSettings);$('startRace').addEventListener('click',()=>{trackIndex=pendingTrack;level=pendingLevel;gravity=Number($('gravity').value);gripAdjust=Number($('grip').value);closeSettings();resetRace()});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('#cabinet'))e.preventDefault()});
+// Scale both stacked wordmark lines to the same optical width. CSS padding
+// keeps synthetic italic overhang inside the painted chrome background.
+function fitWordmarks(){
+ const lines=document.querySelectorAll('.wordmark-line');
+ if(!lines.length)return;
+ const measure=document.createElement('canvas').getContext('2d');
+ for(const line of lines){
+  const word=line.firstElementChild,available=line.clientWidth;
+  if(!word||!available)continue;
+  const style=getComputedStyle(word),padLeft=parseFloat(style.paddingLeft)||0,padRight=parseFloat(style.paddingRight)||0;
+  measure.font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+  const m=measure.measureText(word.textContent);
+  const raw=word.offsetWidth-padLeft-padRight;
+  const left=Number.isFinite(m.actualBoundingBoxLeft)?m.actualBoundingBoxLeft:0;
+  const right=Number.isFinite(m.actualBoundingBoxRight)?m.actualBoundingBoxRight:raw;
+  const ink=Math.max(1,left+right);
+  const scale=available*.97/ink;
+  const inkCenter=padLeft+(right-left)/2;
+  const shift=(word.offsetWidth/2-inkCenter)*scale;
+  word.style.setProperty('--wordmark-scale',scale.toFixed(4));
+  word.style.setProperty('--wordmark-shift',shift.toFixed(2)+'px');
+ }
+}
+fitWordmarks();
+window.addEventListener('resize',fitWordmarks);
+if(typeof ResizeObserver==='function')new ResizeObserver(fitWordmarks).observe($('cabinet'));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitWordmarks);
 resetRace();
 let hudTick=0;
 function loop(now){let dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;if(introActive){drawIntro(now)}else{if(!modalOpen)update(dt);draw(now)}requestAnimationFrame(loop)}
