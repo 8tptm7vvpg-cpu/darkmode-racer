@@ -161,35 +161,104 @@ function refreshSettings(){$('gravityOut').textContent=Number($('gravity').value
 $('gravity').addEventListener('input',refreshSettings);$('grip').addEventListener('input',refreshSettings);$('resetPhysics').addEventListener('click',()=>{$('gravity').value=1;$('grip').value=1;refreshSettings()});
 $('menuButton').addEventListener('click',openSettings);$('trackButton').addEventListener('click',openSettings);$('closeSettings').addEventListener('click',closeSettings);$('startRace').addEventListener('click',()=>{trackIndex=pendingTrack;level=pendingLevel;gravity=Number($('gravity').value);gripAdjust=Number($('grip').value);closeSettings();resetRace()});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('#cabinet'))e.preventDefault()});
-// Scale both stacked wordmark lines to the same optical width. CSS padding
-// keeps synthetic italic overhang inside the painted chrome background.
-function fitWordmarks(){
- const lines=document.querySelectorAll('.wordmark-line');
- if(!lines.length)return;
- const measure=document.createElement('canvas').getContext('2d');
- for(const line of lines){
-  const word=line.firstElementChild,available=line.clientWidth;
-  if(!word||!available)continue;
-  const style=getComputedStyle(word),padLeft=parseFloat(style.paddingLeft)||0,padRight=parseFloat(style.paddingRight)||0;
-  measure.font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
-  const m=measure.measureText(word.textContent);
-  const raw=word.offsetWidth-padLeft-padRight;
-  const left=Number.isFinite(m.actualBoundingBoxLeft)?m.actualBoundingBoxLeft:0;
-  const right=Number.isFinite(m.actualBoundingBoxRight)?m.actualBoundingBoxRight:raw;
-  const ink=Math.max(1,left+right);
-  const scale=available*.97/ink;
-  const inkCenter=padLeft+(right-left)/2;
-  const shift=(word.offsetWidth/2-inkCenter)*scale;
-  word.style.setProperty('--wordmark-scale',scale.toFixed(4));
-  word.style.setProperty('--wordmark-shift',shift.toFixed(2)+'px');
- }
+// Hand-drawn 7×9 pixel alphabet. Row-wise stepped italics retain a retro
+// arcade silhouette without relying on a browser font or text-clip behavior.
+const pixelLetters={
+ A:['0011100','0111110','1100011','1100011','1111111','1111111','1100011','1100011','1100011'],
+ C:['0011110','0111111','1100011','1100000','1100000','1100000','1100011','0111111','0011110'],
+ D:['1111100','1111110','1100011','1100011','1100011','1100011','1100011','1111110','1111100'],
+ E:['1111111','1111111','1100000','1100000','1111110','1111110','1100000','1111111','1111111'],
+ K:['1100011','1100110','1101100','1111000','1110000','1111000','1101100','1100110','1100011'],
+ M:['1100011','1110111','1111111','1101011','1101011','1100011','1100011','1100011','1100011'],
+ O:['0011100','0111110','1100011','1100011','1100011','1100011','1100011','0111110','0011100'],
+ R:['1111100','1111110','1100011','1100011','1111110','1111100','1101100','1100110','1100011']
+};
+function pixelWordMask(w,h,text,cx,y,width,height){
+ const out=makeCanvas(w,h),g=out.getContext('2d'),slant=Math.round(height*.24),cols=text.length*8-1,step=(width-slant)/cols;
+ g.fillStyle='#fff';
+ for(let i=0;i<text.length;i++){const letter=pixelLetters[text[i]];for(let row=0;row<9;row++){
+  const shift=Math.round(slant*(8-row)/8),yy=Math.round(y+row*height/9),bottom=Math.round(y+(row+1)*height/9);
+  for(let col=0;col<7;col++)if(letter[row][col]==='1'){let xx=Math.round(cx-width/2+(i*8+col)*step+shift),right=Math.round(cx-width/2+(i*8+col+1)*step+shift);g.fillRect(xx,yy,right-xx,bottom-yy)}
+ }}return out
 }
-fitWordmarks();
-window.addEventListener('resize',fitWordmarks);
-if(typeof ResizeObserver==='function')new ResizeObserver(fitWordmarks).observe($('cabinet'));
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitWordmarks);
+function tintMask(mask,w,h,color){let out=makeCanvas(w,h),g=out.getContext('2d');g.drawImage(mask,0,0);g.globalCompositeOperation='source-in';g.fillStyle=color;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';return out}
+// Three enlarged cabinet-only sprites. They share the track vehicles' palette
+// and silhouettes, but have extra pixel details in the wheels, body and glass.
+function heroVehicle(type){
+ const c=makeCanvas(76,28),g=c.getContext('2d'),R=(x,y,w,h,color)=>rect(g,x,y,w,h,color);
+ const col=type==='jeep'?['#86d848','#c3f58b','#4c8d2d','#304c23']:type==='bike'?['#e94b98','#ffacd1','#9d2e65','#602745']:['#f7d348','#fff795','#ad8230','#705124'];
+ const [body,light,dark,deep]=col;
+ const outline='#12151a',rubber='#171b21',rubberHi='#3d434a',hub='#848f97',hubHi='#cad6d8',glass='#304c5b',glassHi='#83bbce';
+ // Small squared road shadow and motion trails, not a photographic illustration.
+ R(8,25,61,2,'#05080c');R(13,24,50,1,'#22272c');
+ function tire(x,y,size=13){
+  R(x+2,y,size-4,1,outline);R(x+1,y+1,size-2,size-2,outline);R(x,y+3,size,size-6,outline);R(x+2,y+2,size-4,size-4,rubber);
+  R(x+3,y+2,size-6,1,rubberHi);R(x+2,y+4,1,size-8,rubberHi);R(x+size-3,y+4,1,size-8,'#292e34');
+  const m=Math.floor(size/2);R(x+m-3,y+m-3,6,6,hub);R(x+m-2,y+m-2,4,4,hubHi);R(x+m-1,y+m-1,2,2,'#46525b');
+ }
+ if(type==='jeep'){
+  // Open roll cage, windshield, chunky fenders and square grille.
+  R(17,2,21,2,outline);R(15,4,3,11,outline);R(36,4,3,10,outline);
+  R(18,3,18,1,'#767c7c');R(20,5,15,9,'#252c2e');R(29,5,7,8,'#4d6066');
+  R(38,5,3,9,'#171d23');R(41,6,3,8,'#616d72');R(42,7,1,5,glassHi);
+  R(9,11,53,11,outline);R(11,10,27,10,dark);R(38,12,25,8,deep);
+  R(12,12,26,6,body);R(12,11,25,1,light);R(40,11,22,2,light);R(40,13,22,5,body);
+  R(15,12,9,3,'#2c3d34');R(25,12,2,8,deep);R(28,13,8,1,light);R(30,14,4,1,'#41582e');
+  R(45,13,14,2,light);R(47,16,14,2,dark);R(62,12,3,9,'#41514f');R(62,13,2,2,'#fff6b8');R(62,17,2,2,'#313c3d');
+  R(64,18,5,3,'#a8adb0');R(7,18,6,3,'#93999b');R(10,12,2,2,'#f87465');
+  R(12,18,16,3,deep);R(47,18,16,3,deep);tire(14,15,13);tire(48,15,13);
+ } else if(type==='bike'){
+  // Side-on flat-track bike, fairing, chrome fork, bent rider and helmet.
+  tire(12,15,13);tire(51,15,13);
+  R(20,14,13,2,'#98a3aa');R(24,15,18,3,outline);R(29,14,12,6,'#76838b');R(31,15,8,4,'#adb3b5');R(33,17,4,2,'#474c52');
+  R(24,11,15,3,body);R(25,10,9,2,light);R(38,11,10,4,dark);R(40,10,8,3,body);R(44,13,9,2,light);
+  R(26,18,18,2,'#464f56');R(24,20,14,2,'#b8c2c4');R(22,20,4,1,'#75858e');
+  R(48,9,2,6,'#d4d9d9');R(50,15,2,4,'#d4d9d9');R(52,18,2,4,'#9baab2');R(48,8,7,2,'#b3bec3');R(54,10,5,2,body);R(58,11,2,2,'#fff6b8');
+  R(37,2,10,2,outline);R(35,4,14,6,outline);R(37,3,10,5,'#e7eeee');R(38,4,7,2,'#fff');R(43,6,6,3,glass);R(46,7,3,1,glassHi);
+  R(31,7,10,5,outline);R(33,7,7,4,body);R(31,11,10,3,dark);R(35,12,8,3,'#41474b');R(42,14,5,3,'#343c42');R(47,16,5,2,outline);
+  R(42,9,7,2,body);R(48,9,4,1,light);
+ } else {
+  // Angular late-90s coupe, tinted glass, spoiler, splitters and polished rims.
+  R(9,13,8,2,outline);R(12,9,4,5,outline);R(7,8,13,2,dark);R(7,7,13,1,light);
+  R(18,8,10,2,outline);R(26,5,22,3,outline);R(46,7,7,3,outline);R(53,10,6,3,outline);
+  R(28,6,20,2,light);R(25,8,7,3,glass);R(33,8,11,4,glass);R(44,8,5,4,glassHi);R(49,10,5,3,glass);
+  R(8,12,58,12,outline);R(11,11,17,10,dark);R(29,12,36,9,body);R(12,12,53,2,light);R(13,15,49,5,body);R(12,19,52,2,deep);
+  R(32,13,1,8,dark);R(34,14,5,1,deep);R(53,13,11,2,light);R(59,14,5,2,'#e6f7ff');
+  R(65,17,3,3,'#b6bec0');R(8,15,4,2,'#f56754');R(8,21,9,2,'#929b9f');R(62,21,7,2,'#929b9f');
+  tire(16,17,11);tire(51,17,11);
+ }
+ return c
+}
+function buildMarquee(target,w,h,cinematic){
+ const base=makeCanvas(w,h),b=base.getContext('2d'),chromeBase=makeCanvas(w,h),cb=chromeBase.getContext('2d'),shine=makeCanvas(w,h),sc=shine.getContext('2d'),g=target.getContext('2d');
+ g.imageSmoothingEnabled=false;b.imageSmoothingEnabled=false;cb.imageSmoothingEnabled=false;sc.imageSmoothingEnabled=false;
+ let topY=cinematic?4:3,topH=cinematic?21:16,racerY=cinematic?30:23,racerH=cinematic?29:23,vehY=cinematic?66:50,wordW=cinematic?282:265;
+ const top=pixelWordMask(w,h,'DARKMODE',w/2,topY,wordW,topH),race=pixelWordMask(w,h,'RACER',w/2,racerY,wordW,racerH);
+ b.drawImage(tintMask(top,w,h,'#06080b'),1,2);b.drawImage(tintMask(race,w,h,'#05070a'),1,2);
+ b.drawImage(tintMask(top,w,h,'#f3f8f8'),0,0);
+ // Distinct silver bands, masked by the complete pixel alphabet including final R.
+ // Paint all bands first, then apply the whole glyph mask in one operation.
+ const bands=['#f4fcff','#c3d6e0','#a0bac8','#7a929f','#4c6070','#eaf8fb','#c2d5dd','#95aab6','#e6f3f7'];
+ for(let row=0;row<bands.length;row++){let y=Math.round(racerY+row*racerH/bands.length),end=Math.round(racerY+(row+1)*racerH/bands.length);rect(cb,0,y,w,end-y,bands[row])}cb.globalCompositeOperation='destination-in';cb.drawImage(race,0,0);cb.globalCompositeOperation='source-over';
+ // Short checkered trim and speed lines anchor each original hero sprite.
+ const vehicleTypes=['jeep','bike','street'],tones=['#578e39','#a34d76','#ad863b'];
+ for(let i=0;i<3;i++){const cx=Math.round(w*(i+.5)/3),tone=tones[i];rect(b,cx-45,vehY+15,90,1,tone);rect(b,cx-42,vehY+20,84,1,'#333942');for(let j=0;j<4;j++){rect(b,cx-45+j*4,vehY+12+(j%2)*3,3,1,tone);rect(b,cx+32+j*3,vehY+11+(j%2)*3,3,1,tone)}b.drawImage(heroVehicle(vehicleTypes[i]),cx-38,vehY)}
+ return {target,g,base,chromeBase,shine,sc,w,h,racerY,racerH};
+}
+const cabinetMarquee=buildMarquee($('marqueeArt'),320,80,false),cinematicMarquee=buildMarquee($('introArt'),320,98,true);
+const reduceMarqueeMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paintMarquee(art,now){
+ const {g,base,chromeBase,shine,sc,w,h,racerY,racerH}=art;
+ g.clearRect(0,0,w,h);g.drawImage(base,0,0);
+ sc.clearRect(0,0,w,h);sc.drawImage(chromeBase,0,0);
+ if(!reduceMarqueeMotion){const p=((now%2400)+2400)%2400/2400,x=w*1.15-p*w*1.3;
+  sc.globalCompositeOperation='source-atop';
+  const sweep=sc.createLinearGradient(x-36,racerY,x+36,racerY+racerH);sweep.addColorStop(0,'rgba(255,255,255,0)');sweep.addColorStop(.37,'rgba(255,255,255,0.06)');sweep.addColorStop(.5,'rgba(255,255,255,0.7)');sweep.addColorStop(.63,'rgba(255,255,255,0.06)');sweep.addColorStop(1,'rgba(255,255,255,0)');sc.fillStyle=sweep;sc.fillRect(0,racerY,w,racerH);sc.globalCompositeOperation='source-over';
+ }
+ g.drawImage(shine,0,0);
+}
 resetRace();
 let hudTick=0;
-function loop(now){let dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;if(introActive){drawIntro(now)}else{if(!modalOpen)update(dt);draw(now)}requestAnimationFrame(loop)}
+function loop(now){let dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;if(introActive){drawIntro(now);paintMarquee(cinematicMarquee,now)}else{paintMarquee(cabinetMarquee,now);if(!modalOpen)update(dt);draw(now)}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 })();

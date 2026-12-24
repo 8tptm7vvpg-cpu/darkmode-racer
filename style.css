@@ -5,21 +5,14 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 5
 button{font:inherit;cursor:pointer;user-select:none;color:inherit;touch-action:manipulation}
 button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 button:active{filter:brightness(1.14)}
-#cabinet{position:relative;width:min(100vw,56.25dvh);aspect-ratio:9/16;max-height:100dvh;container-type:inline-size;overflow:hidden;display:grid;grid-template-rows:15.2% 53.3% 31.5%;background:#111318;border:1px solid #42454f;border-radius:3.7cqw;box-shadow:0 0 0 1px #000,0 0 4cqw #000,0 2cqw 10cqw #0009}
-/* The two title lines share a face and are independently fitted to one ink width. */
-.marquee{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.15cqw 2.8cqw .9cqw;background:repeating-linear-gradient(115deg,#191c22 0 1px,#121419 1px 4px);border-inline:1.5cqw solid #202229;border-bottom:1px solid #6a707b;box-shadow:inset 0 0 4cqw #000;overflow:hidden}
-.wordmark{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.35cqw;margin:0}
-.wordmark-line{display:flex;justify-content:center;align-items:center;width:100%;min-width:0;overflow:visible}
-.wordmark-text{display:block;flex:none;width:max-content;white-space:nowrap;box-sizing:content-box;padding:.045em .24em .08em;line-height:.87;font-family:Impact,Haettenschweiler,"Arial Black",Arial,sans-serif;font-size:inherit;font-weight:1000;font-style:italic;letter-spacing:0;transform:translateX(var(--wordmark-shift,0px)) scaleX(var(--wordmark-scale,1));transform-origin:center center}
-.marquee-wordmark .wordmark-line:first-child{font-size:9cqw}
-.marquee-wordmark .wordmark-line:last-child{font-size:14.4cqw}
-.brand{color:#fff;text-shadow:0 .32cqw 0 #06070a;filter:drop-shadow(0 .25cqw .25cqw #0007)}
-/* Keep a fully opaque chrome base under a separate right-to-left highlight.
-   Generous inline padding covers italic glyph overhang in WebKit. */
-.racer-logo{background-color:#b9c4ce;background-image:linear-gradient(108deg,transparent 0%,transparent 37%,#ffffff8c 46%,#ffffff28 51%,transparent 61%,transparent 100%),linear-gradient(180deg,#f6fbff 0%,#9eb1c0 23%,#333b47 39%,#e8f2fc 48%,#11171e 53%,#82909d 64%,#f5faff 79%,#677480 100%);background-size:300% 100%,100% 100%;background-repeat:no-repeat;background-position:-25% 0,50% 0;-webkit-background-clip:text;background-clip:text;color:#c8d1d9;-webkit-text-fill-color:transparent;-webkit-text-stroke:.07cqw #d5e1e9;filter:drop-shadow(.12cqw .48cqw 0 #030407);animation:chrome-sweep 2.4s linear infinite}
-@keyframes chrome-sweep{from{background-position:-25% 0,50% 0}to{background-position:125% 0,50% 0}}
-.marquee-bottom{display:flex;width:100%;align-items:center;gap:2cqw;margin-top:.85cqw;color:#a6abb3;font:700 2.05cqw monospace;letter-spacing:.1cqw;white-space:nowrap}
-.marquee-bottom span{height:.7cqw;flex:1;background:linear-gradient(90deg,#e92f36,#70141b)}
+#cabinet{position:relative;width:min(100vw,56.25dvh);aspect-ratio:9/16;max-height:100dvh;container-type:inline-size;overflow:hidden;display:grid;grid-template-rows:16.1% 52.4% 31.5%;background:#111318;border:1px solid #42454f;border-radius:3.7cqw;box-shadow:0 0 0 1px #000,0 0 4cqw #000,0 2cqw 10cqw #0009}
+/* Original, native-resolution pixel-art arcade marquee, with breathing room. */
+.marquee{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.65cqw 3cqw 1.2cqw;background:repeating-linear-gradient(115deg,#191c22 0 1px,#121419 1px 4px);border-inline:1.5cqw solid #202229;border-bottom:1px solid #6a707b;box-shadow:inset 0 0 4cqw #000;overflow:hidden}
+.wordmark{margin:0;width:100%;min-width:0;display:grid;place-items:center}
+.marquee-wordmark{flex:1;min-height:0}
+.marquee-art{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.marquee-bottom{display:grid;width:100%;grid-template-columns:repeat(3,1fr);align-items:center;gap:.8cqw;margin-top:.4cqw;padding-top:.55cqw;border-top:1px solid #5a292e;color:#c1c7cc;font:700 2.02cqw monospace;letter-spacing:.1cqw;text-align:center;white-space:nowrap}
+.marquee-bottom span:nth-child(1){color:#b4f282}.marquee-bottom span:nth-child(2){color:#ff99c7}.marquee-bottom span:nth-child(3){color:#ffe282}
 .screen-bezel{background:linear-gradient(120deg,#14171d,#08090c 35%,#24272e);padding:2.3cqw 3.1cqw 2.1cqw;border-inline:1cqw solid #361216;box-shadow:inset 0 0 0 .3cqw #6b2728,inset 0 0 2cqw #000;min-height:0}
 .screen{height:100%;display:grid;grid-template-rows:10% 11% 1fr 8.5%;overflow:hidden;border-radius:1.6cqw;border:1px solid #62646b;box-shadow:0 0 0 .8cqw #030406,0 0 0 1.05cqw #2f3239;min-height:0;background:#0a0e11}
 .screen-top{display:flex;align-items:stretch;gap:0;background:#15191e;border-bottom:1px solid #454b50}
@@ -40,8 +33,9 @@ button:active{filter:brightness(1.14)}
 .boost-meter{display:flex;align-items:center;gap:.5cqw;color:#86e4ff;font-size:2.1cqw}.boost-meter i{height:2.1cqw;width:1.5cqw;border:1px solid #28505e;background:#162f3b}.boost-meter i.on{background:#72efff;box-shadow:0 0 .7cqw cyan}
 .control-deck{position:relative;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 20%,#282c33,#17191f 65%,#0c0e11);border-top:1.2cqw solid #a1232a;border-bottom:1cqw solid #1d2025;box-shadow:inset 0 .4cqw 0 #e94b50,inset 0 0 3cqw #000b;padding:1.8cqw 3cqw .6cqw;min-height:0}
 .deck-top{display:flex;align-items:center;justify-content:center;gap:2.2cqw;color:var(--green);font:700 2.8cqw monospace;letter-spacing:.35cqw;line-height:1.2}.deck-line{height:1px;background:linear-gradient(90deg,transparent,#525960);width:29cqw}.deck-line:last-child{transform:rotate(180deg)}
-.tutorial{position:absolute;z-index:3;top:6.7cqw;left:0;right:0;text-align:center;display:flex;flex-direction:column;align-items:center;pointer-events:none;font:900 3.1cqw monospace;color:#ffe478;line-height:1.1;letter-spacing:-.07cqw;text-shadow:0 2px #000;animation:flash 1.2s steps(2,end) infinite}
-@keyframes flash{0%,100%{opacity:1}50%{opacity:.26}}.point{color:#fff;font-size:3.2cqw}
+/* The prompt is part of the red button rather than floating over the deck. */
+.tutorial{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.8cqw;text-align:center;pointer-events:none;font:900 2.95cqw/1.1 monospace;letter-spacing:-.08cqw;color:#fff7e7;text-shadow:0 .24cqw .35cqw #330008,0 0 .7cqw #330008;animation:flash 1.5s ease-in-out infinite}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.72}}
 .control-row{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 36.5cqw minmax(0,1fr);align-items:center;justify-items:center;gap:1.6cqw;padding-top:3.2cqw;min-height:0}
 .dpad-area,.ball-area,.pause-area{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;gap:1.8cqw}
 .dpad{width:21cqw;height:21cqw;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);filter:drop-shadow(0 1.2cqw 0 #06070a) drop-shadow(0 0 .6cqw #000);touch-action:none}
@@ -81,12 +75,11 @@ button:active{filter:brightness(1.14)}
 .settings-panel h3{font:900 2.7cqw monospace;letter-spacing:.2cqw;color:#a6b2b7;margin:3.7cqw 0 1.4cqw}.difficulty-options{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3cqw}.difficulty-options button{font:900 3.3cqw monospace;background:#22272f;border:1px solid #4b535d;padding:2.4cqw 1cqw}.difficulty-options .selected{background:var(--green);border-color:var(--green);color:#10150d}
 .slider-label{display:flex;justify-content:space-between;font:3.2cqw monospace;margin:1.8cqw 0 .8cqw;color:#e9eff0}.slider-label output{color:var(--green);font-weight:700}input[type=range]{width:100%;accent-color:var(--green);height:4.5cqw;margin:0}.settings-actions{display:grid;grid-template-columns:1fr 1.1fr;gap:2cqw;margin-top:3cqw}.settings-actions .secondary{margin:0}.keyboard-guide{font:2.5cqw/1.4 monospace;color:#849196;text-align:center;margin:3cqw 0 0}
 .intro{position:absolute;inset:0;z-index:10;background:#0a0c11;overflow:hidden;display:grid;place-items:center;transition:opacity .3s}
-.intro canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 30%,#0003 62%,#0009);pointer-events:none}
-.intro-content{position:relative;z-index:3;text-align:center;transform:translateY(-10cqw);width:90%;filter:drop-shadow(0 1cqw 1cqw #000)}.intro-wordmark{gap:1cqw}.intro-wordmark .wordmark-line:first-child{font-size:13.2cqw}.intro-wordmark .wordmark-line:last-child{font-size:23cqw}.intro-mode{font:900 4.2cqw monospace;letter-spacing:.7cqw;color:#fff3c6;text-shadow:0 2px #000;margin-top:4cqw}.intro-progress{height:.9cqw;width:58%;background:#ffffff33;margin:3cqw auto;overflow:hidden}.intro-progress span{display:block;background:#a9ff35;width:0;height:100%;box-shadow:0 0 1cqw #a9ff35}.skip-intro{background:#090d12ab;border:1px solid #f4f6f779;padding:2cqw 4cqw;font:700 2.8cqw monospace;color:white}.intro-version{position:absolute;bottom:4cqw;z-index:3;font:2.5cqw monospace;color:#c2c5ce;letter-spacing:.3cqw}
-@media(prefers-reduced-motion:reduce){.racer-logo,.signature span,.tutorial{animation:none}.ball-ripple{animation-duration:2s!important}}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 30%,#0003 62%,#0009);pointer-events:none}
+.intro-content{position:relative;z-index:3;text-align:center;transform:translateY(-10cqw);width:90%;filter:drop-shadow(0 1cqw 1cqw #000)}.intro-wordmark{width:100%}.intro-art{display:block;width:100%;height:auto;image-rendering:pixelated}.intro-mode{font:900 4.2cqw monospace;letter-spacing:.7cqw;color:#fff3c6;text-shadow:0 2px #000;margin-top:4cqw}.intro-progress{height:.9cqw;width:58%;background:#ffffff33;margin:3cqw auto;overflow:hidden}.intro-progress span{display:block;background:#a9ff35;width:0;height:100%;box-shadow:0 0 1cqw #a9ff35}.skip-intro{background:#090d12ab;border:1px solid #f4f6f779;padding:2cqw 4cqw;font:700 2.8cqw monospace;color:white}.intro-version{position:absolute;bottom:4cqw;z-index:3;font:2.5cqw monospace;color:#c2c5ce;letter-spacing:.3cqw}
+@media(prefers-reduced-motion:reduce){.signature span,.tutorial{animation:none}.ball-ripple{animation-duration:2s!important}}
 /* Keep the drive label and footer separate at every 9:16 size. */
 .trackball,.ball-ripple{width:30.5cqw;height:30.5cqw}
 #ballIndicator{top:15.25cqw}
 .ball-area{gap:3.6cqw}
-.tutorial{top:6.05cqw}
 .deck-bottom{flex-shrink:0}

@@ -3,16 +3,13 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08090b"><meta name="description" content="DARKMODE RACER — an original pixel-art arcade racing game.">
-  <title>DARKMODE RACER · Arcade</title><link rel="stylesheet" href="style.css?v=0.1.1">
+  <title>DARKMODE RACER · Arcade</title><link rel="stylesheet" href="style.css?v=0.1.2">
 </head>
 <body>
 <main id="cabinet" aria-label="DARKMODE RACER arcade game">
   <header class="marquee">
-    <h1 class="wordmark marquee-wordmark" aria-label="DARKMODE RACER">
-      <span class="wordmark-line"><span class="wordmark-text brand">DARKMODE</span></span>
-      <span class="wordmark-line"><span class="wordmark-text racer-logo">RACER</span></span>
-    </h1>
-    <div class="marquee-bottom"><span></span><b>OFF ROAD / SHORT TRACK / STREET</b><span></span></div>
+    <h1 class="wordmark marquee-wordmark" aria-label="DARKMODE RACER"><canvas class="marquee-art" id="marqueeArt" width="320" height="80" role="img" aria-label="Pixel-art DARKMODE RACER title with an off-road 4×4, dirt-track motorcycle, and street racing car">DARKMODE RACER</canvas></h1>
+    <div class="marquee-bottom"><span>OFF ROAD</span><span>SHORT TRACK</span><span>STREET</span></div>
   </header>
   <section class="screen-bezel" aria-label="Race display">
     <div class="screen">
@@ -34,16 +31,15 @@
   </section>
   <section class="control-deck" aria-label="Arcade controls">
     <div class="deck-top"><div class="deck-line"></div><span id="difficultyText">ROOKIE</span><div class="deck-line"></div></div>
-    <div id="tutorial" class="tutorial"><span>HOLD TO GO · DRAG TO STEER</span><span class="point">▼</span></div>
     <div class="control-row">
       <div class="dpad-area"><div class="dpad" aria-label="Direction pad">
         <button data-dir="up" class="up" aria-label="Steer up"><span class="direction-icon" aria-hidden="true"></span></button><button data-dir="left" class="left" aria-label="Steer left"><span class="direction-icon" aria-hidden="true"></span></button><div class="dpad-center"></div><button data-dir="right" class="right" aria-label="Steer right"><span class="direction-icon" aria-hidden="true"></span></button><button data-dir="down" class="down" aria-label="Steer down"><span class="direction-icon" aria-hidden="true"></span></button>
       </div><span class="control-label">D-PAD</span></div>
-      <div class="ball-area"><div class="ball-ripple"></div><button id="trackball" aria-label="Hold to accelerate, drag in any direction to steer" class="trackball"><span class="ball-shine"></span><span class="ball-dimples"></span></button><div id="ballIndicator"></div><span class="control-label">DRIVE</span></div>
+      <div class="ball-area"><div class="ball-ripple"></div><button id="trackball" aria-label="Hold to accelerate, drag in any direction to steer" class="trackball"><span class="ball-shine"></span><span class="ball-dimples"></span><span id="tutorial" class="tutorial"><span>HOLD TO GO</span><span>DRAG TO STEER</span></span></button><div id="ballIndicator"></div><span class="control-label">DRIVE</span></div>
       <div class="pause-area"><button id="pauseButton" class="pause-button" aria-label="Pause race"><span id="pauseIcon" class="transport-icon" data-state="pause" aria-hidden="true"></span></button><span class="control-label" id="pauseLabel">PAUSE</span></div>
     </div>
     <div class="deck-bottom"><span class="screw">⊕</span><span class="signature">DARKMODE<span>WORKS.COM</span></span><span class="screw">⊕</span></div>
-    <div class="version">V0.1.1</div>
+    <div class="version">V0.1.2</div>
   </section>
   <div class="modal hidden" id="settings" role="dialog" aria-modal="true" aria-label="Race settings">
     <div class="settings-panel"><div class="settings-top"><h2>RACE SELECT</h2><button id="closeSettings" aria-label="Close settings">×</button></div>
@@ -55,8 +51,8 @@
       <p class="keyboard-guide">Keyboard: arrows or WASD to steer and drive · Space to accelerate · P to pause.</p>
     </div>
   </div>
-  <div class="intro" id="intro"><canvas id="introCanvas" width="270" height="480"></canvas><div class="intro-scan"></div><div class="intro-content"><div class="wordmark intro-wordmark" aria-label="DARKMODE RACER"><span class="wordmark-line"><span class="wordmark-text brand intro-brand">DARKMODE</span></span><span class="wordmark-line"><span class="wordmark-text racer-logo intro-logo">RACER</span></span></div><div class="intro-mode" id="introMode">OFF ROAD</div><div class="intro-progress"><span id="introProgress"></span></div><button id="skipIntro" class="skip-intro">SKIP INTRO</button></div><span class="intro-version">VERSION 0.1.1</span></div>
+  <div class="intro" id="intro"><canvas id="introCanvas" width="270" height="480"></canvas><div class="intro-scan"></div><div class="intro-content"><div class="wordmark intro-wordmark" aria-label="DARKMODE RACER"><canvas id="introArt" width="320" height="98" class="intro-art" role="img" aria-label="DARKMODE RACER pixel-art title and three vehicles">DARKMODE RACER</canvas></div><div class="intro-mode" id="introMode">OFF ROAD</div><div class="intro-progress"><span id="introProgress"></span></div><button id="skipIntro" class="skip-intro">SKIP INTRO</button></div><span class="intro-version">VERSION 0.1.2</span></div>
 </main>
-<script src="tracks.js"></script><script src="game.js?v=0.1.1"></script>
+<script src="tracks.js"></script><script src="game.js?v=0.1.2"></script>
 </body>
 </html>
